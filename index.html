@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sơ đồ Giải pháp — ECV Corp × Base Enterprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f4f5f9;font-family:'Be Vietnam Pro',sans-serif;color:#111;min-height:100vh}
+.page{padding:24px 32px 36px;max-width:1480px;margin:0 auto}
+h1{font-size:22px;font-weight:800;text-align:center;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.subtitle{text-align:center;font-size:12px;color:#888;margin-bottom:18px}
+.card{background:#fff;border:1px solid #dce0ee;border-radius:12px;overflow:hidden}
+
+.hrow{display:grid;grid-template-columns:190px 1fr 220px 1fr;border-bottom:2px solid #e4e8f4}
+.hcell{padding:9px 12px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#222;display:flex;align-items:center;justify-content:center;gap:6px;border-right:1px solid #e4e8f4}
+.hcell:last-child{border-right:none}
+.hn{color:#fff;font-size:8px;padding:2px 7px;border-radius:10px;letter-spacing:.06em;font-weight:700;flex-shrink:0}
+
+.mgrid{display:grid;grid-template-columns:190px 1fr 220px 1fr;align-items:stretch;position:relative}
+.mcell{padding:14px 12px;border-right:1px solid #e4e8f4;position:relative}
+.mcell:last-child{border-right:none}
+
+#overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+
+.zone{border:1.5px dashed;border-radius:10px;padding:12px 10px}
+
+.bx{border:1.5px solid #f5a623;border-radius:8px;padding:8px 11px;background:#fff9f0;cursor:pointer;transition:all .14s;text-align:center;display:block;width:100%}
+.bx:hover{background:#fff0d0;transform:translateY(-1px);box-shadow:0 2px 8px rgba(245,166,35,.2)}
+.bx.active{border-color:#e8440a!important;background:#fff0d0!important;box-shadow:0 0 0 3px rgba(232,68,10,.12)!important}
+.bx.bl{border-color:#3d6ef5;background:#f0f4ff}.bx.bl:hover{background:#e8edff}
+.bx.gr{border-color:#2dc98a;background:#f0faf5}.bx.gr:hover{background:#e2f7ef}
+.bx.pu{border-color:#7c5cfc;background:#f8f5ff}.bx.pu:hover{background:#f0eaff}
+.bx.rd{border-color:#e84545;background:#fff5f5}.bx.rd:hover{background:#ffe8e8}
+.bn{font-size:11px;font-weight:600;color:#111;line-height:1.3}
+.bt{font-size:9.5px;font-weight:600;margin-top:2px}
+.bx.bl .bt{color:#3d6ef5}.bx.gr .bt{color:#1a9e6c}.bx.pu .bt{color:#5830d8}.bx.rd .bt{color:#c01010}
+.bx:not(.bl):not(.gr):not(.pu):not(.rd) .bt{color:#e8440a}
+.bs{font-size:9px;color:#999;margin-top:2px;line-height:1.3}
+
+.prow{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.prow:last-of-type{margin-bottom:0}
+.pico{font-size:15px;color:#555;flex-shrink:0;width:18px;text-align:center}
+.parr{flex:1;height:1px;background:#ccc;position:relative}
+.parr::after{content:'▶';position:absolute;right:-5px;top:-6px;font-size:8px;color:#bbb}
+.sbox{border:1.5px solid #f5a623;border-radius:7px;padding:4px 7px;background:#fff9f0;font-size:10px;font-weight:600;cursor:pointer;transition:all .12s;text-align:center;flex-shrink:0;min-width:92px}
+.sbox:hover{background:#fff0d0;transform:translateY(-1px)}
+.sbox.active{border-color:#e8440a;background:#fff0d0;box-shadow:0 0 0 3px rgba(232,68,10,.12)}
+.stch{font-size:8px;font-weight:500;margin-top:1px;color:#888}
+.blbl{font-size:9px;color:#bbb;text-align:center;margin-top:7px;font-style:italic}
+
+.etl-lbl{font-size:9px;color:#e8440a;font-weight:700;text-align:center}
+
+.vc{display:flex;flex-direction:column;align-items:center}
+.vl{width:2px;background:#ddd;position:relative}
+.vl .pk{position:absolute;left:-3px;width:6px;height:6px;border-radius:50%;animation:pkV var(--d,2s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes pkV{0%{top:-3px;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 3px);opacity:0}}
+.vt{font-size:10px;color:#bbb;text-align:center;line-height:1}
+.harr{display:flex;align-items:center;gap:0}
+.hl{height:2px;background:#ddd;flex:1;position:relative;min-width:12px}
+.hl .pk{position:absolute;top:-3px;width:6px;height:6px;border-radius:50%;animation:pkH var(--d,2s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes pkH{0%{left:-3px;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 3px);opacity:0}}
+.hat{font-size:9px;color:#bbb;flex-shrink:0}
+
+.c3wrap{display:flex;flex-direction:column;gap:10px}
+.c3row{display:flex;align-items:center;gap:6px}
+
+/* COL4 Report groups — clickable */
+.rpt-group{border:1px solid #e4e8f4;border-radius:10px;overflow:hidden;margin-bottom:8px;cursor:pointer;transition:all .14s}
+.rpt-group:hover{box-shadow:0 2px 10px rgba(0,0,0,.08);transform:translateY(-1px)}
+.rpt-group.active{box-shadow:0 0 0 2px #1a8a4a;border-color:#2dc98a}
+.rpt-head{padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #e4e8f4;display:flex;align-items:center;gap:6px}
+.rpt-head .rid{color:#fff;font-size:8px;padding:1px 6px;border-radius:8px;font-weight:700}
+.rpt-body{padding:8px 10px}
+.rpt-qs{display:flex;flex-direction:column;gap:4px}
+.rpt-q{display:flex;align-items:flex-start;gap:5px;font-size:10px;color:#555;line-height:1.4}
+.rpt-q-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff}
+.rpt-mart{font-size:8.5px;font-weight:600;margin-top:5px;padding:2px 7px;border-radius:3px;display:inline-block}
+
+.r1 .rpt-head{background:#fff8f0;color:#c05800}.r1 .rpt-head .rid{background:#f5a623}
+.r2 .rpt-head{background:#f0f4ff;color:#1040a0}.r2 .rpt-head .rid{background:#3d6ef5}
+.r3 .rpt-head{background:#e0f7fa;color:#006064}.r3 .rpt-head .rid{background:#0097a7}
+.r4 .rpt-head{background:#f3e8ff;color:#5820a0}.r4 .rpt-head .rid{background:#7c5cfc}
+
+.legend{padding:8px 20px;background:#fafbfe;border-top:1px solid #eef0f8;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#555}
+
+.drawer{display:none;border-top:2px solid #f5a623;padding:16px 20px;background:#fffcf7;animation:su .16s ease}
+@keyframes su{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.dbadge{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:#fff3dc;color:#c06000;border:1px solid #f5c060;flex-shrink:0;margin-top:2px}
+.dname{font-size:16px;font-weight:700;color:#111;line-height:1.2}
+.dtech{font-size:11px;color:#888;margin-top:2px}
+.dclose{margin-left:auto;width:24px;height:24px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:#aaa;flex-shrink:0}
+.dclose:hover{background:#fee;color:#c00}
+.dbody{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dlbl{font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ccc;margin-bottom:6px}
+.drow{display:flex;gap:5px;padding:3px 0;border-bottom:1px solid #f5f0e8}
+.drow:last-child{border-bottom:none}
+.ddot{width:4px;height:4px;border-radius:50%;background:#f5a623;flex-shrink:0;margin-top:4px}
+.dtext{font-size:11px;color:#555;line-height:1.5}
+
+.tabnav{display:flex;gap:4px;padding:10px 20px 0;background:#f4f5f9;border-bottom:2px solid #e4e8f4}
+.tabnav a{font-size:11px;font-weight:600;padding:7px 14px;border-radius:6px 6px 0 0;color:#888;background:#eef0f8;border:1px solid #e4e8f4;border-bottom:none;cursor:pointer;transition:all .12s;text-decoration:none;display:block}
+.tabnav a.on{background:#fff;color:#2060c0;border-color:#e4e8f4;border-bottom:2px solid #fff;margin-bottom:-2px}
+.tabpage{display:none}.tabpage.on{display:block}
+
+.dp-page{padding:24px 32px 40px;max-width:1440px;margin:0 auto}
+.dp-section{margin-bottom:28px}
+.dp-sec-title{font-size:15px;font-weight:700;color:#222;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e4e8f4;display:flex;align-items:center;gap:8px}
+.dp-sec-title .hn2{color:#fff;font-size:9px;padding:2px 8px;border-radius:10px;font-weight:700}
+.dp-card{border:1px solid #e4e8f4;border-radius:10px;padding:14px 16px;background:#fff}
+.dp-card-title{font-size:13px;font-weight:600;color:#111;margin-bottom:4px}
+.dp-card-sub{font-size:11px;color:#3d6ef5;font-weight:500;margin-bottom:8px}
+.dp-card-body{font-size:11px;color:#666;line-height:1.55}
+.dp-card-body li{margin-left:14px;margin-bottom:3px}
+.dp-card-code{background:#f0f4ff;border-radius:6px;padding:8px 10px;font-size:10px;color:#3d6ef5;margin-top:8px;line-height:1.7;font-family:monospace}
+.dp-card-foot{background:#e8f5e8;border-radius:6px;padding:6px 10px;font-size:10px;color:#1a6020;margin-top:8px}
+
+/* App badge pills */
+.app-pill{display:inline-block;font-size:8.5px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid #c8d8f0;background:#f0f4ff;color:#3d6ef5;margin:1px}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Sơ đồ Giải pháp Vận hành — ECV Corp × Base Enterprise</h1>
+<p class="subtitle">Số hóa · Lưu trữ · Phân phối · Báo cáo Quản trị &nbsp;|&nbsp; 2026</p>
+
+<div class="tabnav">
+  <a class="on" onclick="switchTab('overview',this)">① Tổng quan</a>
+  <a onclick="switchTab('storage',this)">② Lưu trữ (Lake → DWH → Mart)</a>
+</div>
+
+<!-- ═══ TAB TỔNG QUAN ═══ -->
+<div class="tabpage on" id="tab-overview">
+<div class="card" id="card">
+
+<div class="hrow">
+  <div class="hcell"><span class="hn" style="background:#c07010">1</span>SỐ HÓA</div>
+  <div class="hcell"><span class="hn" style="background:#2060c0">2</span>LƯU TRỮ</div>
+  <div class="hcell"><span class="hn" style="background:#5830d8">3</span>PHÂN PHỐI</div>
+  <div class="hcell"><span class="hn" style="background:#1a6a3a">4</span>BÁO CÁO QUẢN TRỊ</div>
+</div>
+
+<div class="mgrid" id="mgrid">
+<svg id="overlay"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
+
+<!-- ═══ COL 1: SỐ HÓA ═══ -->
+<div class="mcell">
+<div class="zone" style="border-color:#f5c060;background:#fffdf4">
+  <div style="font-size:8px;font-weight:700;color:#c07010;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">Nguồn dữ liệu đầu vào</div>
+
+  <div class="prow">
+    <span class="pico">📁</span>
+    <div class="parr"></div>
+    <div class="sbox" id="s-files" onclick="pick('files')">File ngoài<div class="stch">Excel / Word / PDF</div></div>
+  </div>
+
+  <div style="border-top:1px dashed #f0d080;margin:8px 0 8px"></div>
+  <div class="prow" style="margin-bottom:0">
+    <span class="pico">📱</span>
+    <div class="parr"></div>
+    <div class="sbox" id="s-base" onclick="pick('base')" style="min-width:98px">App Base<div class="stch">6 ứng dụng tích hợp</div></div>
+  </div>
+  <div class="blbl">nhập liệu · phê duyệt · theo dõi</div>
+</div>
+</div>
+
+<!-- ═══ COL 2: LƯU TRỮ ═══ -->
+<div class="mcell" style="padding:0">
+
+  <!-- 2. LƯU TRỮ TẬP TRUNG -->
+  <div style="padding:12px 12px 10px;border-bottom:2px dashed #c8d8f0;background:#f4f8ff">
+    <div style="font-size:8px;font-weight:700;color:#2060c0;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:5px">
+      <span style="background:#2060c0;color:#fff;font-size:7px;padding:1px 6px;border-radius:8px">2</span>LƯU TRỮ TẬP TRUNG
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap">
+      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px">
+        <div style="font-size:9px;color:#3d6ef5;font-weight:600;white-space:nowrap">Data pipeline</div>
+        <div style="font-size:8px;color:#aaa;white-space:nowrap">Base API / n8n</div>
+      </div>
+      <div style="flex-shrink:0">
+        <div style="font-size:8px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#3d6ef5;text-align:center;margin-bottom:3px">Google BigQuery</div>
+        <div class="bx bl" id="b-lake" onclick="pick('lake')" style="width:106px">
+          <div class="bn">Data Lake</div>
+          <div class="bs">Raw · bất biến</div>
+        </div>
+      </div>
+      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:16px">
+        <div class="etl-lbl">ETL</div>
+        <div class="harr" style="width:24px"><div class="hl" style="background:#f5c090"><div class="pk" style="background:#e8440a;--d:1.4s"></div></div><div class="hat" style="color:#e8440a">▶</div></div>
+      </div>
+      <div style="flex-shrink:0">
+        <div style="height:18px"></div>
+        <div class="bx bl" id="b-dwh" onclick="pick('dwh')" style="width:110px">
+          <div class="bn">Data Warehouse</div>
+          <div class="bs">SQL · chuẩn hóa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. GIÁM SÁT HỆ THỐNG -->
+  <div style="padding:12px 12px 14px;background:#fffaf4">
+    <div style="font-size:8px;font-weight:700;color:#c07010;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:5px">
+      <span style="background:#c07010;color:#fff;font-size:7px;padding:1px 6px;border-radius:8px">3</span>GIÁM SÁT HỆ THỐNG
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+        <div class="vc"><div class="vl" style="height:10px"><div class="pk" style="background:#3d6ef5;--d:2s"></div></div><div class="vt">▼</div></div>
+        <div class="bx" id="b-mon" onclick="pick('mon')" style="width:148px">
+          <div class="bn">Monitoring</div>
+          <div class="bt">Google Cloud Monitoring</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:4px;width:148px">
+          <div style="display:flex;flex-direction:column;align-items:center;flex:1">
+            <div class="vc"><div class="vl" style="height:8px"><div class="pk" style="background:#f5a623;--d:1.9s;--dl:.2s"></div></div><div class="vt">▼</div></div>
+            <div class="bx" id="b-mail" onclick="pick('mail')" style="width:100%">
+              <div class="bn" style="font-size:10px">Mail alerting</div>
+              <div class="bt">Gmail / Email</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;flex:1">
+            <div class="vc"><div class="vl" style="height:8px"><div class="pk" style="background:#f5a623;--d:2s;--dl:.4s"></div></div><div class="vt">▼</div></div>
+            <div class="bx" id="b-basemsg" onclick="pick('basemsg')" style="width:100%">
+              <div class="bn" style="font-size:10px">Base Message</div>
+              <div class="bt">Base webhook</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+        <div class="vc"><div class="vl" style="height:10px"><div class="pk" style="background:#3d6ef5;--d:1.8s;--dl:.3s"></div></div><div class="vt" style="color:#3d6ef5">▼</div></div>
+        <div class="bx" id="b-backlog" onclick="pick('backlog')" style="width:136px">
+          <div class="bn">Backlog storage</div>
+          <div class="bt">PostgreSQL</div>
+          <div class="bs">DLQ · retry</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ COL 3: PHÂN PHỐI ═══ -->
+<div class="mcell" style="align-self:stretch;padding:14px 12px">
+<div class="zone" style="border-color:#b090f0;background:#faf7ff;height:100%;display:flex;flex-direction:column">
+  <div style="font-size:8px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7c5cfc;text-align:center;margin-bottom:10px;flex-shrink:0">Data Marts — Google BigQuery</div>
+  <div id="mart-grid" style="display:grid;grid-template-rows:repeat(4,1fr);gap:8px;flex:1">
+    <div style="display:flex;align-items:center"><div class="bx pu" id="b-mproj" onclick="pick('mproj')" style="width:100%">
+      <div class="bn">Project Mart</div>
+      <div class="bt">Google BigQuery</div>
+      <div class="bs">Tiến độ · Ngân sách · KL</div>
+    </div></div>
+    <div style="display:flex;align-items:center"><div class="bx pu" id="b-meqsup" onclick="pick('meqsup')" style="width:100%">
+      <div class="bn">Equipment &amp; Supplies Mart</div>
+      <div class="bt">Google BigQuery</div>
+      <div class="bs">Thiết bị · Vật tư · CCDC</div>
+    </div></div>
+    <div style="display:flex;align-items:center"><div class="bx pu" id="b-mfin" onclick="pick('mfin')" style="width:100%">
+      <div class="bn">Finance Mart</div>
+      <div class="bt">Google BigQuery</div>
+      <div class="bs">Dòng tiền · Công nợ · Chi phí</div>
+    </div></div>
+    <div style="display:flex;align-items:center"><div class="bx pu" id="b-mtruck" onclick="pick('mtruck')" style="width:100%">
+      <div class="bn">Truck / Car Mart</div>
+      <div class="bt">Google BigQuery</div>
+      <div class="bs">Nhiên liệu · Định mức · KM</div>
+    </div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ COL 4: BÁO CÁO QUẢN TRỊ ═══ -->
+<div class="mcell" style="align-self:stretch;padding:14px 12px">
+<div class="zone" style="border-color:#80c880;background:#f4fbf7;height:100%;display:flex;flex-direction:column">
+<div id="rpt-grid" style="display:grid;grid-template-rows:repeat(4,1fr);gap:8px;flex:1">
+
+  <div class="rpt-group r1" id="rg-r1" onclick="pickRpt('r1')" style="margin:0;height:100%">
+    <div class="rpt-head"><span class="rid">R1</span>Quản lý Ngân sách &amp; Tiến độ dự án</div>
+    <div class="rpt-body">
+      <div class="rpt-qs">
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#f5a623">?</div><span>Tiến độ thực tế so với kế hoạch đang lệch bao nhiêu % và ở hạng mục nào?</span></div>
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#f5a623">?</div><span>Giá trị hoàn thành (EV) còn cách xa mức giải ngân mục tiêu tháng này không?</span></div>
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#f5a623">?</div><span>Dự án nào có nguy cơ vượt ngân sách hoặc trễ hạn cần cảnh báo sớm?</span></div>
+      </div>
+      <div class="rpt-mart" style="background:#fff3dc;color:#a06000;border:1px solid #f5c060">→ Project Mart</div>
+    </div>
+  </div>
+
+  <div class="rpt-group r2" id="rg-r2" onclick="pickRpt('r2')" style="margin:0;height:100%">
+    <div class="rpt-head"><span class="rid">R2</span>Vật tư – Thiết bị</div>
+    <div class="rpt-body">
+      <div class="rpt-qs">
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#3d6ef5">?</div><span>Vật tư nào đang tồn kho thấp hơn định mức và cần đặt hàng gấp cho công trường?</span></div>
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#3d6ef5">?</div><span>Khối lượng vật tư đề xuất và thực tế bàn giao tại công trường có sai lệch không?</span></div>
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#3d6ef5">?</div><span>Thiết bị nào đang hoạt động vượt định mức hoặc cần bảo dưỡng theo lịch?</span></div>
+      </div>
+      <div class="rpt-mart" style="background:#e8edff;color:#1040a0;border:1px solid #90b8f0">→ Equipment &amp; Supplies Mart</div>
+    </div>
+  </div>
+
+  <div class="rpt-group r3" id="rg-r3" onclick="pickRpt('r3')" style="margin:0;height:100%">
+    <div class="rpt-head"><span class="rid">R3</span>Kế toán – Tài chính</div>
+    <div class="rpt-body">
+      <div class="rpt-qs">
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#0097a7">?</div><span>Dòng tiền hiện tại từng dự án đang dương hay âm, nguồn vốn tự có / vay ra sao?</span></div>
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#0097a7">?</div><span>Công nợ phải thu – phải trả nào đến hạn trong 30 ngày tới cần xử lý ngay?</span></div>
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#0097a7">?</div><span>Chi phí thực tế so với dự toán từng hạng mục (nhân công, vật liệu, máy) chênh lệch bao nhiêu?</span></div>
+      </div>
+      <div class="rpt-mart" style="background:#e0f7fa;color:#006064;border:1px solid #80d8e8">→ Finance Mart</div>
+    </div>
+  </div>
+
+  <div class="rpt-group r4" id="rg-r4" onclick="pickRpt('r4')" style="margin:0;height:100%">
+    <div class="rpt-head"><span class="rid">R4</span>Quản lý Xe</div>
+    <div class="rpt-body">
+      <div class="rpt-qs">
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#7c5cfc">?</div><span>Xe nào đang tiêu hao nhiên liệu vượt định mức và cần yêu cầu giải trình ngay?</span></div>
+        <div class="rpt-q"><div class="rpt-q-dot" style="background:#7c5cfc">?</div><span>Lịch trình điều xe tuần tới có bị xung đột hoặc thiếu phương tiện theo công trường không?</span></div>
+      </div>
+      <div class="rpt-mart" style="background:#f0ecff;color:#5820a0;border:1px solid #c0a0f0">→ Truck / Car Mart</div>
+    </div>
+  </div>
+
+</div>
+<div style="text-align:center;font-size:9px;color:#bbb;margin-top:6px;flex-shrink:0">4 báo cáo quản trị · click để xem chi tiết</div>
+</div>
+</div>
+
+</div><!-- /mgrid -->
+
+<div class="legend">
+  <span style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#aaa">Chú thích</span>
+  <div class="leg-item"><div style="padding:2px 7px;border:1.5px solid #f5c060;border-radius:4px;background:#fff9f0;font-size:9px;font-weight:600;color:#e8440a">File ngoài</div>Excel · Word · PDF từ các phòng ban</div>
+  <div class="leg-item"><div style="padding:2px 7px;border:1.5px solid #f5c060;border-radius:4px;background:#fff9f0;font-size:9px;font-weight:600;color:#e8440a">App Base</div>6 ứng dụng vận hành tích hợp</div>
+  <div class="leg-item"><span style="font-size:9px;color:#e8440a;font-weight:700;padding:2px 6px;border:1px solid #f5c090;border-radius:3px;background:#fff8f0">ETL</span>Transform Lake → Warehouse (Dataform)</div>
+  <div class="leg-item"><span style="padding:2px 6px;border:1px solid #b090f0;border-radius:3px;background:#f8f5ff;font-size:9px;color:#5830d8;font-weight:700">Data Mart</span>Pre-aggregated theo từng lát cắt báo cáo</div>
+  <span style="margin-left:auto;font-size:10px;color:#bbb;font-style:italic">ECV Corp × Base Enterprise · 2026</span>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="dhead">
+    <div class="dbadge" id="db"></div>
+    <div><div class="dname" id="dn"></div><div class="dtech" id="dt"></div></div>
+    <div class="dclose" onclick="close_()">✕</div>
+  </div>
+  <div class="dbody" id="dd"></div>
+</div>
+
+</div><!-- /card -->
+</div><!-- /tab-overview -->
+
+<!-- ═══ TAB LƯU TRỮ ═══ -->
+<div class="tabpage" id="tab-storage">
+<div class="dp-page">
+
+  <div class="dp-section">
+    <div class="dp-sec-title"><span class="hn2" style="background:#1060a0;padding:3px 10px">Lake</span>Data Lake — Lưu trữ thô, bất biến</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="dp-card" style="border-left:4px solid #f5a623">
+        <div class="dp-card-title">📁 File ngoài — Excel / Word / PDF</div>
+        <div class="dp-card-sub">Upload thủ công · Data pipeline vào Lake</div>
+        <div class="dp-card-body">
+          <p style="margin-bottom:8px;color:#444">Các file từ phòng ban được lưu nguyên bản trước khi xử lý:</p>
+          <ul>
+            <li><strong>Báo cáo tiến độ, kế hoạch tháng</strong> — Excel từ P. Kế hoạch</li>
+            <li><strong>Biên bản nghiệm thu, nhật ký công trường</strong> — PDF / Word</li>
+            <li><strong>Bảng khối lượng, dự toán hạng mục</strong> — Excel P. Kỹ thuật</li>
+            <li><strong>Chứng từ tài chính, hóa đơn, phiếu thu chi</strong> — P. Kế toán</li>
+            <li><strong>Phiếu xuất nhập kho, yêu cầu mua vật tư</strong> — P. Vật tư</li>
+            <li><strong>Danh mục xe, phiếu nhiên liệu, nhật ký xe</strong> — P. Thiết bị</li>
+          </ul>
+          <div class="dp-card-code">file_name · file_type · department · upload_date<br>project_code · extracted_text · processed_flag</div>
+          <div class="dp-card-foot"><strong>Đối tượng:</strong> DWH transform · Audit trail · Đối chiếu khi cần</div>
+        </div>
+      </div>
+      <div class="dp-card" style="border-left:4px solid #3d6ef5">
+        <div class="dp-card-title">📱 App Base — 6 ứng dụng vận hành tích hợp</div>
+        <div class="dp-card-sub">Base API · webhook realtime · đồng bộ tự động</div>
+        <div class="dp-card-body">
+          <p style="margin-bottom:8px;color:#444">Dữ liệu phát sinh từ từng ứng dụng Base:</p>
+          <ul>
+            <li><strong>Base HRM</strong> — hồ sơ nhân sự, chấm công, tính lương, BHXH, OT từng công trường</li>
+            <li><strong>Base Asset</strong> — quản lý tài sản cố định, CCDC, điều chuyển thiết bị giữa công trường, khấu hao</li>
+            <li><strong>Base Booking</strong> — đặt lịch điều xe, lịch sử vận hành, tiêu hao nhiên liệu thực tế</li>
+            <li><strong>Base Wework</strong> — luồng phê duyệt đề xuất mua vật tư, xuất kho, ký số điện tử</li>
+            <li><strong>Base Service</strong> — yêu cầu bảo trì thiết bị, hỗ trợ nội bộ, ticket xử lý</li>
+            <li><strong>Base Table</strong> — danh mục master data: NCC, vật tư, thiết bị, mã công trình</li>
+          </ul>
+          <div class="dp-card-code">request_id · app_source · requester · approved_by<br>project_code · status · created_at · payload_json</div>
+          <div class="dp-card-foot"><strong>Đối tượng:</strong> DWH transform · Báo cáo tự động · Cảnh báo vượt ngưỡng</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dp-section">
+    <div class="dp-sec-title"><span class="hn2" style="background:#1a6020;padding:3px 10px">DWH</span>Data Warehouse — Chuẩn hóa & làm giàu</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="dp-card" style="border-left:4px solid #2dc98a">
+        <div class="dp-card-title">⭐ Dữ liệu thô → Star schema chuẩn hóa</div>
+        <div class="dp-card-sub">Dataform SQL DAG · bảng fact & dim cốt lõi</div>
+        <div class="dp-card-body">
+          <p style="margin-bottom:8px;color:#444">Dữ liệu raw transform thành star schema:</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10px;margin-bottom:8px">
+            <div style="padding:4px 8px;background:#f0f4ff;border-radius:4px;color:#3d6ef5"><strong>fact_project_progress</strong></div>
+            <div style="padding:4px 8px;background:#f0f4ff;border-radius:4px;color:#3d6ef5"><strong>fact_budget_actual</strong></div>
+            <div style="padding:4px 8px;background:#f9f5ff;border-radius:4px;color:#5830d8"><strong>fact_finance_cashflow</strong></div>
+            <div style="padding:4px 8px;background:#f9f5ff;border-radius:4px;color:#5830d8"><strong>fact_material_request</strong></div>
+            <div style="padding:4px 8px;background:#e0f7fa;border-radius:4px;color:#006064"><strong>fact_vehicle_fuel</strong></div>
+            <div style="padding:4px 8px;background:#fff3dc;border-radius:4px;color:#a06000"><strong>dim_project · dim_supplier</strong></div>
+          </div>
+          <div style="padding:6px 10px;background:#e8f5e8;border-radius:6px;font-size:10px;color:#1a6020"><strong>Đối tượng:</strong> BI Dashboard · Base Report · Báo cáo tự động</div>
+        </div>
+      </div>
+      <div class="dp-card" style="border-left:4px solid #2dc98a">
+        <div class="dp-card-title">🔗 Tích hợp & chuẩn hóa dữ liệu đa nguồn</div>
+        <div class="dp-card-sub">Join 6 app Base + File ngoài · mã hóa chi phí</div>
+        <div class="dp-card-body">
+          <p style="margin-bottom:8px;color:#444">DWH join và làm giàu dữ liệu từ nhiều nguồn:</p>
+          <ul>
+            <li><strong>Nhân sự (Base HRM)</strong> → chi phí nhân công theo công trường, OT, bảo hiểm</li>
+            <li><strong>Tài sản (Base Asset)</strong> → khấu hao CCDC phân bổ theo dự án, lịch sử điều chuyển</li>
+            <li><strong>Xe (Base Booking)</strong> → nhiên liệu thực tế vs định mức, km vận hành</li>
+            <li><strong>Phê duyệt (Base Wework)</strong> → khối lượng đề xuất vs bàn giao thực tế</li>
+            <li><strong>Danh mục (Base Table)</strong> → dim chuẩn cho toàn bộ mart</li>
+          </ul>
+          <div style="padding:6px 10px;background:#e8f5e8;border-radius:6px;font-size:10px;color:#1a6020"><strong>Kết quả:</strong> 4 Data Mart sẵn sàng phục vụ báo cáo quản trị</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dp-section">
+    <div class="dp-sec-title"><span class="hn2" style="background:#5830d8;padding:3px 10px">Mart</span>Data Mart — 4 lát cắt báo cáo quản trị</div>
+    <p style="font-size:12px;color:#666;margin-bottom:14px">Mỗi data mart được pre-aggregated, pre-joined cho từng nhóm báo cáo — query nhanh dưới 3 giây, phục vụ lãnh đạo ra quyết định thời gian thực.</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+
+      <div class="dp-card" style="border-top:3px solid #f5a623">
+        <div class="dp-card-title">📊 Project Mart → Báo cáo R1</div>
+        <div class="dp-card-sub">Tiến độ dự án · Giá trị hoàn thành · Ngân sách</div>
+        <div class="dp-card-body">
+          <ul>
+            <li>Tiến độ thực tế vs kế hoạch theo từng hạng mục công trình</li>
+            <li>Giá trị hoàn thành (EV), giá trị tạm ứng, giá trị nghiệm thu thanh toán</li>
+            <li>Cảnh báo sớm hạng mục có nguy cơ trễ hoặc vượt dự toán</li>
+            <li>Khối lượng dở dang chưa nghiệm thu theo từng dự án</li>
+          </ul>
+          <div class="dp-card-code">project_id · milestone · planned_pct · actual_pct<br>budget_plan · budget_actual · earned_value · alert_flag</div>
+          <div class="dp-card-foot"><strong>Nguồn:</strong> Base Wework (phê duyệt) + File Excel kế hoạch &nbsp;|&nbsp; <strong>Dùng:</strong> Ban điều hành · P. Kế hoạch kỹ thuật</div>
+        </div>
+      </div>
+
+      <div class="dp-card" style="border-top:3px solid #3d6ef5">
+        <div class="dp-card-title">🔧 Equipment &amp; Supplies Mart → Báo cáo R2</div>
+        <div class="dp-card-sub">Thiết bị thi công · Vật tư · CCDC</div>
+        <div class="dp-card-body">
+          <ul>
+            <li>Tồn kho vật tư theo từng kho / công trường — cảnh báo dưới định mức</li>
+            <li>Sai lệch khối lượng vật tư đề xuất vs thực tế bàn giao công trường</li>
+            <li>Danh mục thiết bị, tình trạng vận hành, lịch bảo dưỡng định kỳ</li>
+            <li>Khấu hao CCDC, tài sản theo từng công trường khi có điều chuyển</li>
+          </ul>
+          <div class="dp-card-code">item_id · warehouse_id · qty_on_hand · qty_requested<br>qty_delivered · deviation · equipment_status · depreciation</div>
+          <div class="dp-card-foot"><strong>Nguồn:</strong> Base Asset + Base Wework + Base Table &nbsp;|&nbsp; <strong>Dùng:</strong> P. Vật tư · P. Thiết bị · Kế toán</div>
+        </div>
+      </div>
+
+      <div class="dp-card" style="border-top:3px solid #0097a7">
+        <div class="dp-card-title">💰 Finance Mart → Báo cáo R3</div>
+        <div class="dp-card-sub">Dòng tiền · Công nợ · Chi phí thực tế</div>
+        <div class="dp-card-body">
+          <ul>
+            <li>Dòng tiền chi tiết theo nguồn vốn (tự có / vay) cho từng dự án</li>
+            <li>Công nợ phải thu / phải trả aging — sắp đến hạn theo tuần</li>
+            <li>Chi phí thực tế phân loại: nhân công, vật liệu chính, vật liệu phụ, máy thi công</li>
+            <li>So sánh chi phí kế hoạch vs thực tế từng hạng mục</li>
+          </ul>
+          <div class="dp-card-code">project_id · cost_type · planned · actual · variance<br>cashflow_date · fund_source · ar_aging · ap_aging</div>
+          <div class="dp-card-foot"><strong>Nguồn:</strong> File kế toán + Base HRM (lương) + Base Wework &nbsp;|&nbsp; <strong>Dùng:</strong> CFO · Kế toán trưởng · BLĐ</div>
+        </div>
+      </div>
+
+      <div class="dp-card" style="border-top:3px solid #7c5cfc">
+        <div class="dp-card-title">🚛 Truck / Car Mart → Báo cáo R4</div>
+        <div class="dp-card-sub">Nhiên liệu · Định mức · Điều phối xe</div>
+        <div class="dp-card-body">
+          <ul>
+            <li>Tiêu hao nhiên liệu thực tế vs định mức theo từng xe / lái xe</li>
+            <li>Cảnh báo vượt định mức để lãnh đạo yêu cầu giải trình ngay</li>
+            <li>Lịch trình điều xe — phát hiện xung đột hoặc thiếu phương tiện</li>
+            <li>Km vận hành, lịch bảo dưỡng định kỳ sắp đến hạn</li>
+          </ul>
+          <div class="dp-card-code">vehicle_id · driver_id · km_actual · fuel_actual<br>fuel_quota · deviation_pct · schedule_date · project_id</div>
+          <div class="dp-card-foot"><strong>Nguồn:</strong> Base Booking + Base Asset &nbsp;|&nbsp; <strong>Dùng:</strong> P. Thiết bị · Ban lãnh đạo (giám sát định mức)</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:16px;border:2px solid #f5a623;border-radius:10px;padding:14px 18px;background:#fffdf5;display:flex;align-items:flex-start;gap:14px">
+      <div style="font-size:22px;flex-shrink:0">💡</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#c05800;margin-bottom:8px">Nguyên tắc vận hành Data Mart — ECV Corp</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#555">
+          <div>✅ Mỗi mart chỉ chứa dữ liệu đã được làm sạch và chuẩn hóa qua DWH — không query thẳng từ Lake</div>
+          <div>✅ Phân quyền theo vai trò: Ban lãnh đạo thấy tổng hợp toàn công ty; Phòng ban thấy phạm vi của mình</div>
+          <div>✅ Lãnh đạo có thể nhấn vào số liệu bất thường để drill-down và yêu cầu giải trình ngay</div>
+          <div>✅ Dữ liệu cập nhật tối thiểu mỗi ngày 1 lần; dữ liệu quan trọng (dòng tiền, nhiên liệu) cập nhật realtime</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /tab-storage -->
+
+</div><!-- /page -->
+
+<script>
+const D={
+  files:{badge:'NGUỒN DỮ LIỆU',name:'File ngoài — Excel / Word / PDF',tech:'Upload từ phòng ban · Data pipeline vào Lake',
+    role:['Nguồn dữ liệu truyền thống từ các phòng ban ECV','Báo cáo tiến độ, kế hoạch, biên bản nghiệm thu','Chứng từ tài chính, phiếu vật tư, nhật ký xe'],
+    flow:['Phòng ban upload file định kỳ lên hệ thống lưu trữ','Pipeline đọc và parse dữ liệu vào Data Lake','DWH transform file thành bảng chuẩn hóa cho Mart'],
+    note:['Luôn lưu file gốc để audit trail và đối chiếu','Song song với App Base trong giai đoạn chuyển đổi','Ưu tiên dần chuyển sang nhập liệu trực tiếp trên Base']},
+
+  base:{badge:'APP BASE',name:'App Base — 6 ứng dụng vận hành tích hợp',tech:'Base HRM · Asset · Booking · Wework · Service · Table',
+    role:['Base HRM: Nhân sự, chấm công tự động, tính lương theo từng công trường, OT, BHXH','Base Asset: Tài sản cố định, CCDC, điều chuyển thiết bị giữa công trường, khấu hao tự động','Base Booking: Đặt lịch điều xe, theo dõi tiêu hao nhiên liệu thực tế vs định mức','Base Wework: Số hóa toàn bộ luồng đề xuất → phê duyệt → ký số, thay thế bản cứng & Zalo','Base Service: Ticket bảo trì thiết bị, yêu cầu nội bộ, theo dõi SLA xử lý','Base Table: Kho danh mục master data — NCC, vật tư, thiết bị, mã công trình chuẩn'],
+    flow:['Nhân viên nhập liệu và thực hiện phê duyệt trực tiếp trên từng app','API realtime đẩy dữ liệu từ 6 app vào Data Lake qua webhook / n8n pipeline','DWH join dữ liệu từ tất cả app để phân tích chi phí, tiến độ, tài sản theo dự án'],
+    note:['Lãnh đạo phê duyệt và ký số ngay trên điện thoại, lịch sử truy vết đầy đủ','Base Table làm dim chuẩn (NCC, vật tư, thiết bị) cho toàn bộ Data Mart','Thay thế 100% bản cứng, nhóm Zalo và email rải rác']},
+
+  lake:{badge:'LƯU TRỮ',name:'Data Lake — Google BigQuery',tech:'Raw · bất biến · append-only · audit trail',
+    role:['Lưu toàn bộ dữ liệu thô trước khi xử lý','Immutable — không chỉnh sửa, chỉ thêm mới','Là nền tảng audit trail cho mọi giao dịch'],
+    flow:['File ngoài và 6 app Base pipeline vào Lake','JSON event log cho mọi workflow và giao dịch','Trigger ETL pipeline sang DWH sau mỗi batch'],
+    note:['Giữ nguyên bản gốc kể cả sau khi transform','Chi phí lưu trữ thấp với BigQuery cold tier','Retention policy theo quy định kiểm toán']},
+
+  dwh:{badge:'LƯU TRỮ',name:'Data Warehouse — Google BigQuery',tech:'Star schema · Dataform SQL DAG · chuẩn hóa',
+    role:['Chuẩn hóa dữ liệu thô thành star schema','Join và enrich dữ liệu từ 6 app Base + File ngoài','Nền tảng để xây 4 Data Mart theo từng lát cắt'],
+    flow:['ETL từ Lake → DWH chạy Dataform SQL','fact tables + dim tables theo chuẩn ECV','DWH → 4 Mart pipeline chạy hàng ngày / realtime'],
+    note:['Không query trực tiếp từ ứng dụng BI','Phân quyền row-level security theo phòng ban','Version control SQL transform qua Git']},
+
+  mon:{badge:'GIÁM SÁT',name:'Monitoring — Google Cloud Monitoring',tech:'Uptime · latency · pipeline health · alerting',
+    role:['Giám sát toàn bộ hạ tầng pipeline dữ liệu','Phát hiện lỗi sync, pipeline trễ, DWH query lỗi','Cảnh báo tự động khi có sự cố'],
+    flow:['Metrics thu thập từ BigQuery, n8n pipeline, Base API','Rule engine phát hiện bất thường → trigger alert','Alert gửi qua Mail + Base Message cho team kỹ thuật'],
+    note:['Đảm bảo dashboard luôn có dữ liệu mới','SLA pipeline: dữ liệu cập nhật trong 1h sau khi phát sinh','On-call rotation cho team vận hành hệ thống']},
+
+  mail:{badge:'GIÁM SÁT',name:'Mail Alerting — Gmail / Email',tech:'SMTP · Cloud Monitoring alert · email tự động',
+    role:['Gửi cảnh báo kỹ thuật cho team vận hành','Thông báo pipeline lỗi hoặc data freshness vượt ngưỡng','Báo cáo tổng kết pipeline hàng ngày'],
+    flow:['Google Cloud Monitoring trigger → gửi email tự động','Template email có detail lỗi và link tra cứu log','Escalation email nếu issue không được resolve trong SLA'],
+    note:['Dành cho cảnh báo hệ thống nội bộ, không phải báo cáo nghiệp vụ','Cảnh báo nghiệp vụ (vượt định mức, trễ tiến độ) đi qua Base Message','Log đầy đủ mọi alert đã gửi']},
+
+  basemsg:{badge:'GIÁM SÁT',name:'Base Message — Thông báo nghiệp vụ',tech:'Base webhook · push notification · alert nghiệp vụ',
+    role:['Gửi cảnh báo nghiệp vụ trực tiếp đến lãnh đạo và phòng ban','Thông báo khi phát sinh bất thường: vượt định mức, trễ hạn, tồn kho thấp','Lãnh đạo nhấn vào thông báo để xem chi tiết và yêu cầu giải trình'],
+    flow:['Rule engine trên DWH phát hiện bất thường → webhook Base Message','Push notification đến đúng người theo phân quyền','Người nhận click thông báo → drill-down dashboard ngay'],
+    note:['Thay thế báo cáo thủ công gửi Zalo buổi sáng','Cấu hình ngưỡng cảnh báo theo đặc thù ECV','Phân cấp: warning / critical / urgent theo mức độ']},
+
+  backlog:{badge:'GIÁM SÁT',name:'Backlog Storage — PostgreSQL',tech:'Dead Letter Queue · retry mechanism · audit',
+    role:['Lưu các message/event xử lý thất bại để retry','Dead Letter Queue đảm bảo không mất dữ liệu','Audit log cho toàn bộ pipeline event'],
+    flow:['Event thất bại → vào DLQ thay vì bị drop','Retry tự động theo exponential backoff','Alert khi DLQ vượt ngưỡng → team kỹ thuật xử lý thủ công'],
+    note:['Đảm bảo tính toàn vẹn dữ liệu khi có sự cố mạng hoặc API','Retention 30 ngày cho DLQ event','Không ảnh hưởng đến dashboard nếu retry thành công trong SLA']},
+
+  mproj:{badge:'DATA MART',name:'Project Mart',tech:'Tiến độ dự án · Ngân sách · Giá trị hoàn thành',
+    role:['Lát cắt chính cho báo cáo R1: Ngân sách & Tiến độ','Pre-aggregated theo dự án, hạng mục, tháng','Nền tảng cho cảnh báo sớm dự án có rủi ro'],
+    flow:['fact_project_progress + fact_budget_actual từ DWH','Join dim_project, dim_milestone, dim_contractor','Refresh hàng ngày, alert realtime khi phát sinh lệch'],
+    note:['Bao gồm cả giá trị tạm ứng, nghiệm thu, dở dang','So sánh EV (Earned Value) vs PV (Planned Value)','Phân quyền: BLĐ thấy toàn công ty, BĐHCT thấy dự án của mình']},
+
+  meqsup:{badge:'DATA MART',name:'Equipment & Supplies Mart',tech:'Tồn kho · Thiết bị · CCDC · Sai lệch xuất kho',
+    role:['Lát cắt chính cho báo cáo R2: Vật tư – Thiết bị','Theo dõi tồn kho và phát hiện sai lệch xuất kho','Quản lý thiết bị thi công và khấu hao CCDC'],
+    flow:['fact_material_request + fact_inventory từ DWH','Join dim_item, dim_warehouse, dim_project, dim_equipment','So sánh qty_requested vs qty_delivered phát hiện lệch'],
+    note:['Danh mục NCC và thiết bị từ Base Table làm dim chuẩn','Theo dõi điều chuyển tài sản giữa các công trường','Cảnh báo tồn kho dưới ngưỡng an toàn tự động']},
+
+  mfin:{badge:'DATA MART',name:'Finance Mart',tech:'Dòng tiền · Công nợ AR/AP · Chi phí',
+    role:['Lát cắt chính cho báo cáo R3: Kế toán Tài chính','Phân tích chi phí thực tế vs kế hoạch theo hạng mục','Quản lý công nợ aging và dòng tiền theo nguồn vốn'],
+    flow:['fact_finance_cashflow + fact_ar_ap từ DWH','Phân loại chi phí: nhân công (Base HRM), vật liệu, máy, chi phí chung','Aging report: AR/AP chia nhóm < 30, 30–60, 60–90, >90 ngày'],
+    note:['Phân quyền nghiêm ngặt: CFO + Kế toán trưởng + BLĐ','Tách rõ nguồn vốn tự có vs vốn vay cho từng dự án','Audit trail đầy đủ mọi giao dịch tài chính']},
+
+  mtruck:{badge:'DATA MART',name:'Truck / Car Mart',tech:'Nhiên liệu · Định mức · Điều phối xe',
+    role:['Lát cắt chính cho báo cáo R4: Quản lý Xe','So sánh tiêu hao thực tế vs định mức từng xe','Phát hiện ngay xe vượt định mức để yêu cầu giải trình'],
+    flow:['fact_vehicle_fuel + fact_vehicle_schedule từ Base Booking qua DWH','Join dim_vehicle, dim_driver, dim_project từ Base Asset + Base Table','Cảnh báo realtime khi deviation nhiên liệu > ngưỡng'],
+    note:['Lãnh đạo nhấn vào số liệu bất thường → yêu cầu giải trình ngay','Lịch sử toàn bộ nhật ký xe, lái xe theo từng dự án','Tích hợp lịch bảo dưỡng định kỳ và cảnh báo sắp đến hạn']},
+
+  r1:{badge:'BÁO CÁO QUẢN TRỊ',name:'R1 — Quản lý Ngân sách & Tiến độ dự án',tech:'Project Mart → Dashboard R1 · Base Report',
+    role:['Báo cáo tổng quan tình hình thi công toàn bộ dự án ECV','Phát hiện sớm hạng mục có nguy cơ trễ tiến độ hoặc vượt ngân sách','Theo dõi giá trị nghiệm thu, tạm ứng và khối lượng dở dang'],
+    flow:['Project Mart → Dashboard R1 cập nhật hàng ngày','Drill-down: từ tổng công ty → từng dự án → từng hạng mục','Alert tự động khi deviation > ngưỡng cho phép → gửi qua Base Message'],
+    note:['Người dùng: Ban lãnh đạo, Giám đốc dự án, P. Kế hoạch kỹ thuật','Phân quyền: BLĐ thấy toàn công ty; BĐHCT thấy dự án của mình','Xuất báo cáo PDF tự động cho cuộc họp ban lãnh đạo']},
+
+  r2:{badge:'BÁO CÁO QUẢN TRỊ',name:'R2 — Vật tư – Thiết bị',tech:'Equipment & Supplies Mart → Dashboard R2 · Base Report',
+    role:['Giám sát toàn bộ vật tư tồn kho và thiết bị thi công','Phát hiện sai lệch xuất kho và thiết bị hoạt động bất thường','Cảnh báo tồn kho thấp để chủ động đặt hàng trước'],
+    flow:['Equipment & Supplies Mart → Dashboard R2','Lãnh đạo drill-down vào vật tư bất thường → yêu cầu giải trình','So sánh báo giá nhà cung cấp từ Base Table'],
+    note:['Người dùng: P. Vật tư, P. Thiết bị, Ban điều hành công trường','Giải quyết trực tiếp bài toán sai lệch vật tư đề xuất vs bàn giao','Tích hợp danh mục NCC từ Base Table để đặt hàng nhanh khi tồn kho thấp']},
+
+  r3:{badge:'BÁO CÁO QUẢN TRỊ',name:'R3 — Kế toán – Tài chính',tech:'Finance Mart → Dashboard R3 · Base Report',
+    role:['Giám sát dòng tiền, công nợ và chi phí toàn công ty','So sánh chi phí thực tế vs dự toán từng hạng mục','Quản lý công nợ phải thu / phải trả đến hạn'],
+    flow:['Finance Mart → Dashboard R3 cập nhật theo giao dịch mới','Aging report tự động highlight công nợ sắp đến hạn','Chi phí nhân công từ Base HRM đổ vào phân tích cost breakdown'],
+    note:['Phân quyền nghiêm ngặt: chỉ CFO, Kế toán trưởng và BLĐ cấp cao','Tách rõ nguồn vốn tự có vs vốn vay theo yêu cầu của P. Kế toán','Xuất file báo cáo kế toán chuẩn để nộp ban lãnh đạo']},
+
+  r4:{badge:'BÁO CÁO QUẢN TRỊ',name:'R4 — Quản lý Xe',tech:'Truck / Car Mart → Dashboard R4 · Base Report',
+    role:['Giám sát tiêu hao nhiên liệu và lịch trình điều xe','Phát hiện ngay xe vượt định mức và đưa ra cảnh báo','Tối ưu điều phối xe tránh xung đột lịch'],
+    flow:['Truck/Car Mart → Dashboard R4 cập nhật realtime khi có phiếu nhiên liệu mới','Lãnh đạo nhấn vào xe vượt định mức → yêu cầu giải trình trực tiếp từ màn hình','Lịch điều xe hiển thị trực quan, phát hiện thiếu xe theo công trường'],
+    note:['Giải quyết trực tiếp yêu cầu của TGĐ: chỉ đạo giải trình ngay từ màn hình báo cáo','Nguồn dữ liệu chính từ Base Booking (lịch xe) + Base Asset (định mức)','Lưu lịch sử đầy đủ để phân tích xu hướng tiêu hao nhiên liệu theo tháng']}
+};
+
+// ── TABS ──
+function switchTab(id,el){
+  document.querySelectorAll('.tabpage').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tabnav a').forEach(a=>a.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  el.classList.add('on');
+  if(id==='overview')setTimeout(drawConnectors,100);
+}
+
+// ── DRAWER ──
+let cur=null;
+function showDrawer(id){
+  const a=D[id];if(!a)return;
+  document.getElementById('db').textContent=a.badge||'';
+  document.getElementById('dn').textContent=a.name;
+  document.getElementById('dt').textContent=a.tech;
+  const cols=[{l:'Vai trò',r:a.role||[]},{l:'Dòng chảy dữ liệu',r:a.flow||[]},{l:'Lưu ý',r:a.note||[]}];
+  document.getElementById('dd').innerHTML=cols.map(c=>`<div><div class="dlbl">${c.l}</div>${c.r.map(r=>`<div class="drow"><div class="ddot"></div><div class="dtext">${r}</div></div>`).join('')}</div>`).join('');
+  document.getElementById('drawer').style.display='block';
+  setTimeout(()=>document.getElementById('drawer').scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+}
+function pick(id){
+  document.querySelectorAll('.bx,.sbox').forEach(e=>e.classList.remove('active'));
+  const dr=document.getElementById('drawer');
+  if(cur===id){cur=null;dr.style.display='none';return;}
+  cur=id;
+  ['b-','s-'].forEach(p=>{const el=document.getElementById(p+id);if(el)el.classList.add('active');});
+  showDrawer(id);
+}
+function pickRpt(id){
+  document.querySelectorAll('.rpt-group').forEach(e=>e.classList.remove('active'));
+  const dr=document.getElementById('drawer');
+  if(cur===id){cur=null;dr.style.display='none';return;}
+  cur=id;
+  document.getElementById('rg-'+id).classList.add('active');
+  showDrawer(id);
+}
+function close_(){
+  cur=null;
+  document.getElementById('drawer').style.display='none';
+  document.querySelectorAll('.bx,.sbox,.rpt-group').forEach(e=>e.classList.remove('active'));
+}
+
+// ── SVG CONNECTORS ──
+const DOTS=[];
+function getR(id){
+  const el=document.getElementById(id);if(!el)return null;
+  const gr=document.getElementById('mgrid').getBoundingClientRect();
+  const r=el.getBoundingClientRect();
+  return{cx:r.left-gr.left+r.width/2,cy:r.top-gr.top+r.height/2,
+    rx:r.left-gr.left+r.width,lx:r.left-gr.left};
+}
+function conn(svg,x1,y1,x2,y2,color,dur,delay){
+  const ns='http://www.w3.org/2000/svg';
+  const mx=(x1+x2)/2;
+  const d=`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+  const path=document.createElementNS(ns,'path');
+  path.setAttribute('d',d);path.setAttribute('fill','none');
+  path.setAttribute('stroke',color);path.setAttribute('stroke-width','1.5');
+  path.setAttribute('opacity','0.45');
+  path.setAttribute('marker-end','url(#ah)');
+  svg.appendChild(path);
+  const dot=document.createElementNS(ns,'circle');
+  dot.setAttribute('r','3.5');dot.setAttribute('fill',color);dot.setAttribute('opacity','0');
+  svg.appendChild(dot);
+  DOTS.push({dot,path,dur:dur*1000,delay:delay*1000,start:null});
+}
+function animDots(ts){
+  DOTS.forEach(d=>{
+    if(d.start===null){if(ts<d.delay){d.dot.setAttribute('opacity','0');return;}d.start=ts-d.delay;}
+    const elapsed=(ts-d.start)%d.dur;const t=elapsed/d.dur;
+    const len=d.path.getTotalLength();const pt=d.path.getPointAtLength(t*len);
+    d.dot.setAttribute('cx',pt.x);d.dot.setAttribute('cy',pt.y);
+    d.dot.setAttribute('opacity',t<0.05||t>0.95?'0':'1');
+  });
+  requestAnimationFrame(animDots);
+}
+function drawConnectors(){
+  const svg=document.getElementById('overlay');
+  while(svg.children.length>1)svg.removeChild(svg.lastChild);
+  DOTS.length=0;
+  const gr=document.getElementById('mgrid');
+  svg.setAttribute('width',gr.offsetWidth);svg.setAttribute('height',gr.offsetHeight);
+  const lk=getR('b-lake');const dwh=getR('b-dwh');
+  if(!lk||!dwh)return;
+  // COL1 sources → COL2 Lake (file + single base block)
+  const srcs=[['s-files',0],['s-base',0.5]];
+  srcs.forEach(([id,dl])=>{const s=getR(id);if(!s)return;conn(svg,s.rx,s.cy,lk.lx,lk.cy,'#c8a060',2.2,dl);});
+  // COL2 DWH → COL3 Marts (same order as reports: proj, eqsup, fin, truck)
+  const marts=[['b-mproj',0],['b-meqsup',0.3],['b-mfin',0.6],['b-mtruck',0.9]];
+  marts.forEach(([id,dl])=>{const m=getR(id);if(!dwh||!m)return;conn(svg,dwh.rx,dwh.cy,m.lx,m.cy,'#7c5cfc',2.5,dl);});
+  // COL3 Marts → COL4 Reports (each mart center → matching report center, should be horizontal)
+  const pairs=[['b-mproj','rg-r1'],['b-meqsup','rg-r2'],['b-mfin','rg-r3'],['b-mtruck','rg-r4']];
+  pairs.forEach(([mid,rid],i)=>{
+    const m=getR(mid);const r=getR(rid);if(!m||!r)return;
+    // draw straight horizontal line at midpoint Y between the two centers
+    const y=m.cy;
+    conn(svg,m.rx,y,r.lx,y,'#2dc98a',2.1,i*0.25);
+  });
+  requestAnimationFrame(animDots);
+}
+window.addEventListener('load',()=>setTimeout(drawConnectors,300));
+window.addEventListener('resize',()=>{DOTS.length=0;drawConnectors();});
+</script>
+</body>
+</html>
